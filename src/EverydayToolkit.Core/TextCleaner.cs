@@ -7,6 +7,7 @@ public static class TextCleaner
         text = text.Replace("\r\n", "\n").Replace('\r', '\n');
         return rule switch
         {
+            TextRule.TrimLineEnds => string.Join('\n', text.Split('\n').Select(line => line.TrimEnd())),
             TextRule.Trim => text.Trim(),
             TextRule.RemoveBlankLines => string.Join('\n', text.Split('\n').Where(line => !string.IsNullOrWhiteSpace(line))),
             TextRule.DeduplicateLines => string.Join('\n', text.Split('\n').Distinct(StringComparer.Ordinal)),
