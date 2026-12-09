@@ -10,6 +10,7 @@ public static class TextCleaner
             TextRule.Trim => text.Trim(),
             TextRule.RemoveBlankLines => string.Join('\n', text.Split('\n').Where(line => !string.IsNullOrWhiteSpace(line))),
             TextRule.DeduplicateLines => string.Join('\n', text.Split('\n').Distinct(StringComparer.Ordinal)),
+            TextRule.SortLines => string.Join('\n', text.Split('\n').OrderBy(line => line, StringComparer.Ordinal)),
             TextRule.JoinLines => text.Replace("\n", ""),
             TextRule.JoinWithSpaces => text.Replace('\n', ' '),
             TextRule.ToHalfWidth => string.Concat(text.Select(c => c == '\u3000' ? ' ' : c is >= '\uff01' and <= '\uff5e' ? (char)(c - 0xfee0) : c)),

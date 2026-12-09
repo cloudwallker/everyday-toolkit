@@ -11,6 +11,10 @@ var tests = new (string, Action)[]
         Equal("ab", TextCleaner.Apply("a\r\nb", TextRule.JoinLines));
         Equal("a b", TextCleaner.Apply("a\rb", TextRule.JoinWithSpaces));
     }),
+    ("按行排序保留重复项并统一换行", () => {
+        Equal("\nA\na\nb\nb", TextCleaner.Apply("b\r\nA\n\nb\ra", TextRule.SortLines));
+        Equal("", TextCleaner.Apply("", TextRule.SortLines));
+    }),
     ("全半角只改 ASCII", () => {
         Equal("Ａ　！中文🙂", TextCleaner.Apply("A !中文🙂", TextRule.ToFullWidth));
         Equal("A !中文🙂", TextCleaner.Apply("Ａ　！中文🙂", TextRule.ToHalfWidth));
