@@ -82,3 +82,5 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\smoke-release.
 自有代码使用 [MIT](LICENSE)；.NET、系统 SQLite 等声明见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。贡献和反馈请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。反馈只使用合成文字和图片，勿附真实剪贴板、常用语、数据库、密钥或办公截图。
 
 文字清洗面板可按序号规则逐行排序，区分大小写，并保留重复行和空行。
+
+在「文本清洗」中点击「去各行末尾空白」，可保留每行缩进、空行和末尾换行，清除行尾空格。

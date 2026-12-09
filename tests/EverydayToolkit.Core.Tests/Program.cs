@@ -8,6 +8,7 @@ var tests = new (string, Action)[]
         Equal("甲\n\n乙", TextCleaner.Apply("甲\r\n\r乙\n甲", TextRule.DeduplicateLines));
         Equal("甲\n乙", TextCleaner.Apply("甲\r\n \r乙\n", TextRule.RemoveBlankLines));
         Equal("甲\n乙", TextCleaner.Apply(" 甲\r\n乙 ", TextRule.Trim));
+        Equal("  甲\n\n乙\n", TextCleaner.Apply("  甲 \t\r\n \r乙　\n", TextRule.TrimLineEnds));
         Equal("ab", TextCleaner.Apply("a\r\nb", TextRule.JoinLines));
         Equal("a b", TextCleaner.Apply("a\rb", TextRule.JoinWithSpaces));
     }),
