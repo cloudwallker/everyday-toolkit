@@ -82,3 +82,7 @@ Clean-machine installation, real Office workflows, Chinese IME, multiple display
 ## License and contribution
 
 Original code uses [MIT](LICENSE). See [third-party notices](THIRD-PARTY-NOTICES.md) for .NET and system SQLite, and [CONTRIBUTING](CONTRIBUTING.md) for changes and issue reports. Submit synthetic samples only: never upload personal clipboard content, templates, databases, credentials or work screenshots.
+
+The cleanup panel can sort lines in case-sensitive ordinal order, retaining duplicate and empty lines.
+
+In the Text cleanup tab, choose **去各行末尾空白** to strip trailing whitespace on each line while preserving indentation and blank lines.
