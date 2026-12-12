@@ -1,12 +1,31 @@
 namespace EverydayToolkit.Core;
 public static class TextCleaner
 {
+    private static string Dedent(string text)
+    {
+        var lines = text.Split('\n');
+        string? prefix = null;
+        foreach (var line in lines)
+        {
+            if (string.IsNullOrWhiteSpace(line)) continue;
+            int i = 0;
+            while (i < line.Length && line[i] is ' ' or '\t' &&
+                   (prefix is null || (i < prefix.Length && prefix[i] == line[i]))) i++;
+            if (i == 0) return text;
+            prefix = line[..i];
+        }
+        if (prefix is null) return text;
+        return string.Join('\n', lines.Select(line =>
+            line.StartsWith(prefix, StringComparison.Ordinal) ? line[prefix.Length..] : line));
+    }
+
     public static string Apply(string text, TextRule rule)
     {
         ArgumentNullException.ThrowIfNull(text);
         text = text.Replace("\r\n", "\n").Replace('\r', '\n');
         return rule switch
         {
+            TextRule.Dedent => Dedent(text),
             TextRule.TrimLineEnds => string.Join('\n', text.Split('\n').Select(line => line.TrimEnd())),
             TextRule.Trim => text.Trim(),
             TextRule.RemoveBlankLines => string.Join('\n', text.Split('\n').Where(line => !string.IsNullOrWhiteSpace(line))),

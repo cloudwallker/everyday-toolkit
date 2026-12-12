@@ -86,3 +86,5 @@ Original code uses [MIT](LICENSE). See [third-party notices](THIRD-PARTY-NOTICES
 The cleanup panel can sort lines in case-sensitive ordinal order, retaining duplicate and empty lines.
 
 In the Text cleanup tab, choose **去各行末尾空白** to strip trailing whitespace on each line while preserving indentation and blank lines.
+
+Use **去公共缩进** in Text cleanup after copying indented code. Only the exact leading sequence of spaces and tabs shared by all nonblank lines is removed, preserving relative indentation.

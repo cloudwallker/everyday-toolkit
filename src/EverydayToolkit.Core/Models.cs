@@ -2,7 +2,7 @@ namespace EverydayToolkit.Core;
 
 public enum EntryKind { Text, Image }
 public enum CaptureStatus { Added, Duplicate, Empty, TooLarge, QuotaBlocked }
-public enum TextRule { Trim, RemoveBlankLines, DeduplicateLines, JoinLines, JoinWithSpaces, ToHalfWidth, ToFullWidth, SortLines, TrimLineEnds }
+public enum TextRule { Trim, RemoveBlankLines, DeduplicateLines, JoinLines, JoinWithSpaces, ToHalfWidth, ToFullWidth, SortLines, TrimLineEnds, Dedent }
 public record ClipboardContent(EntryKind Kind, string? Text = null, byte[]? Png = null, byte[]? Thumbnail = null, int Width = 0, int Height = 0);
 public record HistoryEntry(Guid Id, EntryKind Kind, DateTimeOffset CreatedUtc, DateTimeOffset LastUsedUtc, bool IsFavorite, string? Text, int Width, int Height, long PayloadBytes);
 public record HistoryQuery(string Search = "", EntryKind? Kind = null, bool FavoritesOnly = false, DateTimeOffset? Since = null);

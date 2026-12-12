@@ -16,6 +16,12 @@ var tests = new (string, Action)[]
         Equal("\nA\na\nb\nb", TextCleaner.Apply("b\r\nA\n\nb\ra", TextRule.SortLines));
         Equal("", TextCleaner.Apply("", TextRule.SortLines));
     }),
+    ("去公共缩进保留相对层级和制表符差异", () => {
+        Equal("a\n  b\n\nc\n", TextCleaner.Apply("  a\r\n    b\n\n  c\r\n", TextRule.Dedent));
+        Equal("a\n\tb", TextCleaner.Apply("\ta\n\t\tb", TextRule.Dedent));
+        Equal(" a\n\tb", TextCleaner.Apply(" a\n\tb", TextRule.Dedent));
+        Equal("\n  \n", TextCleaner.Apply("\n  \n", TextRule.Dedent));
+    }),
     ("全半角只改 ASCII", () => {
         Equal("Ａ　！中文🙂", TextCleaner.Apply("A !中文🙂", TextRule.ToFullWidth));
         Equal("A !中文🙂", TextCleaner.Apply("Ａ　！中文🙂", TextRule.ToHalfWidth));
