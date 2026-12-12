@@ -22,6 +22,11 @@ var tests = new (string, Action)[]
         Equal(" a\n\tb", TextCleaner.Apply(" a\n\tb", TextRule.Dedent));
         Equal("\n  \n", TextCleaner.Apply("\n  \n", TextRule.Dedent));
     }),
+    ("按段落合并复制的换行，保留空行", () => {
+        Equal("Hello there\n\n中文，继续。\n", TextCleaner.Apply(" Hello  \r\n there \r\n\t \r中文，\n继续。\r\n", TextRule.UnwrapParagraphs));
+        Equal("\n\none two\n\n\nthree", TextCleaner.Apply("\n\none\ntwo\n\n\nthree", TextRule.UnwrapParagraphs));
+        Equal("", TextCleaner.Apply("", TextRule.UnwrapParagraphs));
+    }),
     ("全半角只改 ASCII", () => {
         Equal("Ａ　！中文🙂", TextCleaner.Apply("A !中文🙂", TextRule.ToFullWidth));
         Equal("A !中文🙂", TextCleaner.Apply("Ａ　！中文🙂", TextRule.ToHalfWidth));

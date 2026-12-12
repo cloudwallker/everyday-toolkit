@@ -19,12 +19,36 @@ public static class TextCleaner
             line.StartsWith(prefix, StringComparison.Ordinal) ? line[prefix.Length..] : line));
     }
 
+    private static string UnwrapParagraphs(string text)
+    {
+        var output = new System.Text.StringBuilder();
+        var previous = "";
+        bool first = true;
+        foreach (var raw in text.Split('\n'))
+        {
+            var line = raw.Trim();
+            if (!first)
+            {
+                if (previous.Length == 0 || line.Length == 0) output.Append('\n');
+                else if (!IsCjk(previous[^1]) && !IsCjk(line[0])) output.Append(' ');
+            }
+            first = false;
+            output.Append(line);
+            previous = line;
+        }
+        return output.ToString();
+
+        static bool IsCjk(char c) => c is >= '\u3000' and <= '\u30ff' or >= '\u3400' and <= '\u9fff'
+            or '，' or '！' or '？' or '：' or '；' or '（' or '）';
+    }
+
     public static string Apply(string text, TextRule rule)
     {
         ArgumentNullException.ThrowIfNull(text);
         text = text.Replace("\r\n", "\n").Replace('\r', '\n');
         return rule switch
         {
+            TextRule.UnwrapParagraphs => UnwrapParagraphs(text),
             TextRule.Dedent => Dedent(text),
             TextRule.TrimLineEnds => string.Join('\n', text.Split('\n').Select(line => line.TrimEnd())),
             TextRule.Trim => text.Trim(),
