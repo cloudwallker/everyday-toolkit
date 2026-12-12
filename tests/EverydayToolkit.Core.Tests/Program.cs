@@ -12,6 +12,15 @@ var tests = new (string, Action)[]
         Equal("ab", TextCleaner.Apply("a\r\nb", TextRule.JoinLines));
         Equal("a b", TextCleaner.Apply("a\rb", TextRule.JoinWithSpaces));
     }),
+    ("排序并去重等价于先去重再排序", () => {
+        Equal("\nA\na\nb", TextCleaner.Apply("b\r\nA\n\nb\ra\n", TextRule.SortUniqueLines));
+        foreach (var sample in new[] { "", "\n", "b\r\nA\nb\rA", "甲\n\n乙\n甲\n", " a\na\nA\n" })
+        {
+            var expected = TextCleaner.Apply(TextCleaner.Apply(sample, TextRule.DeduplicateLines), TextRule.SortLines);
+            Equal(expected, TextCleaner.Apply(sample, TextRule.SortUniqueLines));
+            Equal(expected, TextCleaner.Apply(expected, TextRule.SortUniqueLines));
+        }
+    }),
     ("按行排序保留重复项并统一换行", () => {
         Equal("\nA\na\nb\nb", TextCleaner.Apply("b\r\nA\n\nb\ra", TextRule.SortLines));
         Equal("", TextCleaner.Apply("", TextRule.SortLines));

@@ -42,6 +42,13 @@ public static class TextCleaner
             or '，' or '！' or '？' or '：' or '；' or '（' or '）';
     }
 
+    private static string SortUniqueLines(string text)
+    {
+        var lines = text.Split('\n').Distinct(StringComparer.Ordinal).ToArray();
+        Array.Sort(lines, StringComparer.Ordinal);
+        return string.Join('\n', lines);
+    }
+
     public static string Apply(string text, TextRule rule)
     {
         ArgumentNullException.ThrowIfNull(text);
@@ -54,6 +61,7 @@ public static class TextCleaner
             TextRule.Trim => text.Trim(),
             TextRule.RemoveBlankLines => string.Join('\n', text.Split('\n').Where(line => !string.IsNullOrWhiteSpace(line))),
             TextRule.DeduplicateLines => string.Join('\n', text.Split('\n').Distinct(StringComparer.Ordinal)),
+            TextRule.SortUniqueLines => SortUniqueLines(text),
             TextRule.SortLines => string.Join('\n', text.Split('\n').OrderBy(line => line, StringComparer.Ordinal)),
             TextRule.JoinLines => text.Replace("\n", ""),
             TextRule.JoinWithSpaces => text.Replace('\n', ' '),

@@ -90,3 +90,5 @@ In the Text cleanup tab, choose **去各行末尾空白** to strip trailing whit
 Use **去公共缩进** in Text cleanup after copying indented code. Only the exact leading sequence of spaces and tabs shared by all nonblank lines is removed, preserving relative indentation.
 
 Use **合并段内换行** when pasting wrapped prose from a PDF. It trims each line, joins English words with a space, joins Chinese text directly and keeps blank lines between paragraphs.
+
+Choose **排序并去重** in Text cleanup to sort unique lines in one pass through the panel. Comparison is case-sensitive and ordinal. Whitespace stays significant. Empty lines, including a final newline, become one blank line at the start.

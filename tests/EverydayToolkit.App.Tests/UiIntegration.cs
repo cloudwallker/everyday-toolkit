@@ -68,6 +68,10 @@ internal static class UiIntegration
                     FindRule(window, "RemoveBlankLines").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     FindRule(window, "DeduplicateLines").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Equal("甲\n乙", result.Text);
+                    result.Text = "b\na\nb";
+                    FindRule(window, "SortUniqueLines").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Equal("a\nb", result.Text);
+                    Equal(sourceText, original.Text);
                     Equal(sourceText, store.GetHistory().Single(row => row.Id == textId).Text);
                     Snapshot(window, "cleanup", 1);
                 });
